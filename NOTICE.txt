@@ -1,0 +1,5 @@
+Public benchmark screenshots and annotations
+WebClick https://huggingface.co/datasets/Machivelli/WebClick/tree/e1c3ddcd82387794b000b31e2d6cecf026783848
+ScreenSpot-v2 https://huggingface.co/datasets/OS-Copilot/ScreenSpot-v2/tree/5efbb1f1b5463a575f2eb7bc30fe29e49c15f93c
+Dataset cards list Apache-2.0. See Apache-2.0.txt.
+GUI Intelligence Lab selects web tasks, groups annotations and converts screenshots to WebP at original dimensions for browser evaluation. Third-party website content belongs to its respective owners.
