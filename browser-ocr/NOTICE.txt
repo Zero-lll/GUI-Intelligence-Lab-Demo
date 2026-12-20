@@ -1,0 +1,10 @@
+GUI Intelligence Lab browser OCR distribution
+
+Tesseract.js 5.1.1, Tesseract.js-core 5.1.1
+https://github.com/naptha/tesseract.js
+https://github.com/naptha/tesseract.js-core
+Unmodified npm browser bundles. Bundled notices are retained alongside the files.
+English trained data (tessdata_fast)
+https://github.com/tesseract-ocr/tessdata_fast/blob/main/eng.traineddata
+Apache License 2.0, see tesseract.js-core-LICENSE.txt. SHA-256 values in manifest.json.
+The web app runs recognition locally in the visitor's browser. No credentials required.
