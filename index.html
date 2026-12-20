@@ -1180,7 +1180,7 @@ async function call31(body){
  if(!r.ok)throw Error('云端暂时不可用')
  return r.json()
 }
-const slot32=(k,p)=>'v2-'+Object.keys(cloud31).indexOf(k)+'-'+p.targets.map(q=>q.id).sort().join('+')
+const slot32=(k,p)=>'v3-'+Object.keys(cloud31).indexOf(k)+'-'+p.targets.map(q=>q.id).sort().join('+')
 function quote32(ids,methods,status){
  let cents=0,fresh=0,failed=0
  for(const p of ids)for(const k of methods){
@@ -1207,7 +1207,7 @@ async function image32(p){
 async function run31(job){
  const rows=[],issues=[],stats=job.methods.map(()=>({cached:0,success:0,dates:[]}))
  job.total=job.methods.length*job.ids.length
- let converted=0,pages=0,last=0
+ let converted=0,boxes=0,pages=0,last=0
  async function process(p,k,i,getImage){
   let result
   const ids=p.targets.map(q=>q.id)
@@ -1224,7 +1224,7 @@ async function run31(job){
   if(result?.state==='limit'){job.stop=true;throw Error('额度不足')}
   if(result?.state!=='done')throw Error('未完成')
   const {points,ms,fractions,at}=result.data
-  converted+=fractions.length
+  converted+=fractions.length;boxes+=result.data.boxes?.length||0
   stats[i].success++
   if(result.cached)stats[i].cached++
   stats[i].dates.push(at)
@@ -1250,11 +1250,11 @@ async function run31(job){
   if(job.stop)break
  }
  const count=stats.reduce((n,s)=>n+s.success,0),cached=stats.reduce((n,s)=>n+s.cached,0)
- const note='新推理 '+(count-cached)+' 次 · 复用实测 '+cached+' 次 · 共同完成 '+pages+'/'+job.ids.length+' 张网页、'+rows.length+' 个元素 · 小数坐标换算 '+converted+' 次。耗时按同页目标均摊，未完成网页不计分。'
+ const note='新推理 '+(count-cached)+' 次 · 复用实测 '+cached+' 次 · 共同完成 '+pages+'/'+job.ids.length+' 张网页、'+rows.length+' 个元素 · 预测框取中心 '+boxes+' 次 · 小数坐标换算 '+converted+' 次。耗时按同页目标均摊，未完成网页不计分。'
  lab27.error=(job.stop?'已停止。':'')+note+issues.slice(0,3).join('，')
  lab27.selected=rows.length?0:-1
  if(rows.length){
-  lab27.history.unshift({title:'云端同题 · '+new Date().toLocaleString('zh-CN')+' · '+pages+' 张 · '+rows.length+' 题',rows,models:job.methods.map((id,i)=>({id,name:cloud31[id],rev:id,date:stats[i].dates.sort().at(-1),cache:stats[i].cached,regions:0})),type:'CloseAI · 同页多目标',task:job.task,pageSeed:pages===job.ids.length?job.seed:null,finger:'cloud-v2 · '+job.seed,subsetNote:note})
+  lab27.history.unshift({title:'云端同题 · '+new Date().toLocaleString('zh-CN')+' · '+pages+' 张 · '+rows.length+' 题',rows,models:job.methods.map((id,i)=>({id,name:cloud31[id],rev:id,date:stats[i].dates.sort().at(-1),cache:stats[i].cached,regions:0})),type:'CloseAI · 同页多目标',task:job.task,pageSeed:pages===job.ids.length?job.seed:null,finger:'cloud-v3 · '+job.seed,subsetNote:note})
   lab27.history.length=Math.min(10,lab27.history.length)
  }
  lab27.job=null;lab27.refresh?.()
