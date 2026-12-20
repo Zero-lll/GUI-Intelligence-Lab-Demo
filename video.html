@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>产品演示 · GUI Intelligence Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f2f6ff;background:radial-gradient(ellipse at top right,#18376a,transparent 65%),#08132a;min-height:100vh;font:16px/1.6 system-ui,"Microsoft Yahei",sans-serif}
+main{width:min(1120px,94vw,calc(145vh - 215px));margin:auto;padding:3vh 0}header,footer,nav{display:flex;gap:14px;align-items:center;flex-wrap:wrap}header,footer{justify-content:space-between}a{color:#89f3db;text-decoration:none}h1{font-size:clamp(18px,2vw,24px);margin:0}span,footer{color:#b5c6ed;font-size:14px}video{display:block;width:100%;aspect-ratio:16/9;background:#040c1c;border-radius:14px;box-shadow:0 16px 52px #02071a70;margin:18px auto}button{font:inherit;font-size:14px;background:#14274a;border:1px solid #354c77;color:#e8f1ff;padding:7px 13px;cursor:pointer;border-radius:9px}button:hover,button[aria-current=true]{color:#78ecd5;border-color:#53cbb5}nav{gap:8px}footer{margin-top:20px}a:hover{text-decoration:underline}@media(max-width:760px),(max-height:530px){main{width:94vw}header{gap:6px}button{padding:6px 9px}}
+</style>
+<main>
+<header><h1>GUI Intelligence Lab <span>　产品演示 · 01:17</span></h1><a href="./?v=35">进入在线工作台 ↗</a></header>
+<video controls playsinline preload="metadata" poster="media/poster.jpg" src="media/gui-intelligence-lab.mp4" aria-label="GUI Intelligence Lab 产品演示，含中文字幕和轻音乐"></video>
+<nav aria-label="选择视频章节">
+<button data-time="0">00:00 产品介绍</button>
+<button data-time="9.6">00:10 选择模型</button>
+<button data-time="16">00:16 选择场景</button>
+<button data-time="24">00:24 评测回放</button>
+<button data-time="33.6">00:34 选型报告</button>
+<button data-time="57.6">00:58 错例复核</button>
+</nav>
+<footer><a href="comparison.html?v=35">查看五模型交互报告 ↗</a><a href="https://github.com/Zero-lll/GUI-Intelligence-Lab#readme">项目介绍 ↗</a><a href="media/gui-intelligence-lab.mp4" download>下载 MP4 · 1080p</a></footer>
+</main>
+<script>
+const v=document.querySelector('video'), buttons=Array.from(document.querySelectorAll('button'))
+for (const b of buttons) b.onclick=()=>{v.currentTime=Number(b.dataset.time);v.play()}
+v.ontimeupdate=()=>{const active=buttons.filter(b=>Number(b.dataset.time)<=v.currentTime).pop()
+for (const b of buttons) b.setAttribute('aria-current',String(b===active))}
+</script>
+</html>
