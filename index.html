@@ -624,8 +624,38 @@ body.reading{background:#f9f8f2} .brand{display:none}</style><div class="brand">
 :is(body,#studio) .exp9 .eFoot button{float:right}
 @media(max-width:950px){:is(body,#studio) .exp9 .eCard{grid-column:span 12}:is(body,#studio) .exp9 .eStats{grid-template-columns:1fr 1fr}:is(body,#studio) .exp9{padding:6px}:is(body,#studio) .exp9 .eCard,:is(body,#studio) .exp9 .eMetric{padding:10px}:is(body,#studio) .exp9 .eMetric strong{font-size:23px}}
 @media print{:is(body,#studio) .exp9 *{print-color-adjust:exact}:is(body,#studio) .exp9 .eCard,:is(body,#studio) .exp9 tr{break-inside:avoid}:is(body,#studio) .exp9 .eScroll,:is(body,#studio) .exp9 .eTiles{max-height:none;overflow:visible}:is(body,#studio) .exp9 #reset9,:is(body,#studio) .exp9 #pdf9{display:none}:is(body,#studio) .exp9 .eCard:last-child{break-inside:auto}:is(body,#studio) .exp9 svg{min-width:0!important}}`
+  const style34=`:is(body,#studio) .exp9{--slate:#152f54;background:#f1f5fa;color:var(--slate);padding:18px;border-radius:16px}
+:is(body,#studio) .exp9 .eTitle>b{font-size:15px}
+:is(body,#studio) .exp9 .eCard{border:1px solid #dfe7f1;border-radius:14px;padding:18px;box-shadow:0 3px 9px #1e457405}
+:is(body,#studio) .exp9 .eScroll th{background:#eaf0fb!important}
+:is(body,#studio) .exp9 .eGrid{gap:14px}
+:is(body,#studio) .exp9 .hero34{background:linear-gradient(113deg,#112949,#243f79);color:white;border-radius:16px;padding:22px 24px;margin:0 0 14px;display:grid;grid-template-columns:1.4fr 1fr;align-items:center;gap:22px}
+:is(body,#studio) .hero34 .tag34{color:#baccf8;font-size:12px;font-weight:600;letter-spacing:.08em}
+:is(body,#studio) .hero34 h2{font:700 clamp(20px,2vw,29px)/1.4 system-ui;color:white;margin:9px 0}
+:is(body,#studio) .hero34 p{color:#e2ecff;line-height:1.8;margin:6px 0;font-size:14px}
+:is(body,#studio) .hero34 .rank34{padding:14px 16px;background:#ffffff0d;border:1px solid #ffffff29;border-radius:12px;display:grid;gap:11px}
+:is(body,#studio) .hero34 .rank34 strong{font-size:18px;color:white}
+:is(body,#studio) .exp9 .line34{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+:is(body,#studio) .exp9 .track34{display:flex;border-radius:5px;overflow:hidden;height:10px;background:#ffffff30;margin:5px 0}
+:is(body,#studio) .exp9 .legend34{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:12px;margin:8px 0}
+:is(body,#studio) .exp9 .eKey{font-weight:600}
+:is(body,#studio) .exp9 .miss34{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;width:100%;margin-top:5px;padding:10px;background:#f7faff;border:1px solid #e4ebf6;border-radius:8px}
+:is(body,#studio) .exp9 .miss34 span{display:block}
+:is(body,#studio) .exp9 .miss34 b{font-size:13px}
+:is(body,#studio) .exp9 .err34{margin:14px 0}
+:is(body,#studio) .exp9 .err34 .track34{height:15px}
+:is(body,#studio) .exp9 .heat34{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:8px;max-height:295px;overflow:auto}
+:is(body,#studio) .exp9 .heat34 button{height:auto;padding:9px;text-align:left;line-height:1.6;background:#fafcff}
+:is(body,#studio) .heat34 .line34{padding:4px 7px;border-radius:6px;margin-top:4px}
+:is(body,#studio) .exp9 .heat34 small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+:is(body,#studio) .exp9 .info34{padding:12px 16px;background:#e7eef9;border-radius:10px;margin:10px 0;color:#425d80}
+:is(body,#studio) .exp9 details{margin:12px 0}
+:is(body,#studio) .exp9 summary{cursor:pointer;font-weight:600}
+@media(max-width:780px){:is(body,#studio) .exp9 .hero34{grid-template-columns:1fr;padding:16px;gap:10px}:is(body,#studio) .exp9 .eCard{padding:12px}:is(body,#studio) .exp9{padding:6px}}
+@media print{.exp9 *{print-color-adjust:exact}.exp9 .eCard,.hero34{break-inside:avoid}.exp9 .eScroll,.exp9 .heat34{max-height:none!important;overflow:visible!important}}
+`
   const E=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-  const colors=['#6485ee','#19b9ae','#f47377','#a1bc48','#996dd6','#f7a545','#4d7397','#be5e91']
+  const colors=['#6685f8','#13b49f','#f47377','#a1bc48','#996dd6','#f7a545','#4d7397','#be5e91']
   const uniq=a=>Array.from(new Set(a)),sum=a=>a.reduce((i,j)=>i+j,0),round=n=>+n.toFixed(1)
   const pct=(h,n)=>round(100*h/n)+'%', each=(list,fn)=>list.map(fn).join('')
   const sel=(key,title,list,v)=>`<label>${title}<select data-key="${key}">${each(list,([k,l])=>`<option value="${E(k)}" ${String(k)===String(v)?'selected':''}>${E(l)}</option>`)}</select></label>`
@@ -636,7 +666,7 @@ body.reading{background:#f9f8f2} .brand{display:none}</style><div class="brand">
    const pick=each(Object.entries(dims),([k,title])=>{
     if((k==='kind'||k==='area')&&d.rows.every(q=>q[k]==='未标注类型'||q[k]==='未标注'))return ''
     const values=uniq(d.rows.filter(q=>filter(q,k)).map(q=>q[k]))
-    return sel(k,title,[['','全部'],...values.map(v=>[v,k==='page'?d.rows.find(q=>q.page===v).site+' · '+v.slice(-5):k==='id'?(d.rows.find(q=>q.id===v)?.target||v):v])],state[k]||'')
+    return sel(k,title,[['','全部'],...values.map(v=>[v,k==='page'?'P'+String(uniq(d.rows.map(q=>q.page)).indexOf(v)+1).padStart(2,'0')+' · '+d.rows.find(q=>q.page===v).site:k==='id'?(d.rows.find(q=>q.id===v)?.target||v):v])],state[k]||'')
    })
    const count=(a,i)=>sum(a.map(x=>+x.hits[i])),rate=(a,i)=>pct(count(a,i),a.length)
    const key=i=>`<span class="eKey" style="--ink:${colors[i]}">${E(models[i].name)}</span>`
@@ -660,11 +690,11 @@ body.reading{background:#f9f8f2} .brand{display:none}</style><div class="brand">
     return fmt(point)+'<br><small>'+fmt(Math.max(0,point-radius))+' – '+fmt(Math.min(1,point+radius))+'</small>'
    }
    const byPage=sampled?panel('网页等权得分 · 95% 保守置信区间','抽样编号 '+E(String(d.pageSeed)),table(['场景','网页数',...m.map(key)],each([['综合',scenePages],...scenePages.map(part=>[part[0],[part]])],([name,parts])=>'<tr><td>'+E(name)+'</td><td>'+sum(parts.map(([,pages])=>pages.length))+'</td>'+each(m,i=>'<td>'+score20(parts,i)+'</td>')+'</tr>'))+'<small>先算每页命中率，再对网页和场景分别等权平均。区间按独立网页假设使用 Hoeffding 界，单项区间不代表模型差异显著。同站页面可能相关，结果仅供当前题库参考。下方图表按元素计分。</small>',12):''
-   const header=`<div class="eTitle"><b role="heading" aria-level="1">模型对比实验报告</b><small>${E(d.type)}　·　同题计分　 /　 ${n} 题</small>${host?'<button id="save6">下载交互报告 ↓</button>':'<button id="pdf9">打印 / PDF</button>'}</div>
+   const header=()=>`<div class="eTitle"><b role="heading" aria-level="1">模型对比实验报告</b><small>${E(d.type)}　·　同题计分　 /　 ${n} 题</small>${host?'<button id="save6">下载交互报告 ↓</button>':'<button id="pdf9">打印 / PDF</button>'}</div>
     <div class="ePick">${sel('index','数据集 · 实验',sets.map((s,i)=>[i,s.title]),state.index)}${pick}<button id="reset9">重置</button></div>
-    ${d.subsetNote?'<p>'+E(d.subsetNote)+'。运行失败和未处理题不计入分母。仅供排查，不推断整轮成绩。</p>':''}
-    ${byPage}
-    <div class="eStats">${each(m,i=>metric(key(i),sampled?round(100*balanced(scenePages,i))+'%':rate(rows,i),(sampled?'网页等权 · 逐题 '+rate(rows,i)+' · ':'')+stats[i]+' / '+n+' 命中',colors[i]))}
+
+    ${hero34}
+    <div class="eStats">${each(m,i=>metric(key(i),rate(rows,i),'逐题命中 · '+stats[i]+' / '+n+' 命中',colors[i]))}
     ${m.length>1?metric('逐题命中率极差',round(100*gap/n)+'<em> 个百分点</em>','最高与最低相差 '+gap+' 题','#ed7765'):''}
     ${metric('当前样本',multi?groups('page').length+'<em> 页 / '+n+' 个元素</em>':n+'<em> / '+d.rows.length+' 题</em>',groups('scene').length+' 个场景 · '+(kindsUnknown()?'上游未标类型':groups('kind').length+' 类元素'),'#516aaf')}</div>`
    function plot(parts,lines=false){
@@ -723,12 +753,11 @@ body.reading{background:#f9f8f2} .brand{display:none}</style><div class="brand">
    const top=m.filter(i=>stats[i]===Math.max(...stats))
    const misses=rows.filter(q=>q.hits.some(v=>!v))
    const diff=misses.find(q=>q.hits.some(Boolean))||misses[0]
-   const leader=sampled?'逐题命中最多（辅助指标）':m.length===1?'当前模型 '+models[0].name:top.length===m.length?'本组命中数持平':top.map(i=>models[i].name).join('、')+' 在本组命中最多'
    function evidence(q){
-    const src=host?.image(q.id)
+    const src=host?.image(q.id)||d.pictures?.[q.page]
     const e=q.evidence
     const summary=each(m,i=>`<span>${key(i)}　${q.hits[i]?'命中':q.invalid[i]?'无效或缺答':'未命中'}${e?.points?.[i]?' · ('+e.points[i].join(', ')+')':''}</span>`)
-    if(!src)return '<p>'+summary+'</p>'
+    if(!src)return '<div class="eCard"><div class="eTitle"><b>'+E(q.target||q.id)+'</b></div><div class="ePair">'+summary+'</div><small>该报告未内嵌截图。可凭题号 '+E(q.id)+' 回到工作台复核。</small></div>'
     let overlay=''
     if(e?.box&&e.size){
      const [x,y,x2,y2]=e.box
@@ -736,23 +765,83 @@ body.reading{background:#f9f8f2} .brand{display:none}</style><div class="brand">
     }
     return `<div class="eCard"><div class="eTitle"><b>${E(e?.q||q.id)}</b><small>${overlay?'绿色方框为目标，彩色圆圈为有效落点':'仅展示原图，未记录可叠加的位置'}</small></div><div class="ePair">${summary}</div><div style="position:relative;margin:12px auto;max-width:940px"><img style="display:block;width:100%;height:auto;border-radius:0" alt="当前网页截图" src="${E(src)}">${overlay}</div></div>`
    }
-   root.innerHTML=`<style>${css}</style><div class="exp9">${header}
-    <div class="eCard" style="margin-bottom:10px"><div class="eTitle"><b>${sampled?'逐题命中 · '+E(top.map(i=>models[i].name).join('、')):E(leader)} · ${Math.max(...stats)} / ${n}</b>${state.id?'<button id="back11">返回对比</button>':diff?'<button id="diff11">'+(diff.hits.some(Boolean)?'查看分歧题':'查看错例')+' →</button>':''}</div>
-    <small>${groups('page').length<10?'样本较少，只用于复核，暂不推荐模型。':'仅反映当前同题命中率，需结合延迟和业务风险判断。'}　${misses.length} 题至少一个模型未命中。</small></div>
-    ${multi&&!state.id&&groups('page').length<=20?panel('同页元素复核','选择目标，查看原图和模型落点',each(groups('page').filter(([,a])=>a.length>1),([page,a])=>`<div class="ePair" style="margin-bottom:9px"><b>${E(a[0].site)}</b>${each(a,q=>`<button data-page="${rows.indexOf(q)}">${E(q.kind==='未标注类型'?q.target:q.kind)} · ${sum(q.hits.map(Number))}/${m.length}</button>`)}</div>`)||'当前筛选下每页仅剩一个目标。',12):''}
+   const pages34=groups('page'),cloud34=String(d.finger).startsWith('cloud-v3')
+   const pageName34=v=>'P'+String(uniq(d.rows.map(q=>q.page)).indexOf(v)+1).padStart(2,'0')
+   const totals34=m.map(i=>sampled?balanced(scenePages,i):stats[i]/n)
+   const leaders34=m.filter(i=>Math.abs(totals34[i]-Math.max(...totals34))<1e-9)
+   const edge34=round(100*(Math.max(...totals34)-Math.min(...totals34)))
+   const hitAll34=rows.filter(q=>q.hits.every(Boolean)).length
+   const missAll34=rows.filter(q=>!q.hits.some(Boolean)).length
+   const split34=n-hitAll34-missAll34
+   const sec34=t=>(t/1000).toFixed(2)+' s'
+   const latency34=m.map(i=>pages34.map(([,a])=>a[0].pageMs?.[i]).filter(v=>v>0).sort((a,b)=>a-b))
+   const full34=latency34.every(a=>a.length===pages34.length)
+   const med34=full34?latency34.map(a=>a[Math.ceil(a.length/2)-1]):[]
+   const fastest34=med34.indexOf(Math.min(...med34))
+   const method34=sampled?'网页等权':'逐题'
+   const title34=m.length===1?E(models[0].name)+' · '+rate(rows,0):edge34===0?'本组'+method34+'得分持平':E(leaders34.map(i=>models[i].name).join('、'))+' 的'+method34+'得分最高'
+   const legend34='<div class="legend34">'+each(m,key)+'</div>'
+   const hero34=`<div class="hero34"><div><div class="tag34">同题对比　 /　${m.length} 个模型 · ${scenes.length} 个场景 · ${pages34.length} 张网页 · ${n} 个目标</div><h2>${title34}</h2>
+   <p>${m.length>1?'最高与最低相差 '+edge34+' 个百分点。'+hitAll34+' 题全部命中，'+split34+' 题有分歧，'+missAll34+' 题全部未中。':stats[0]+' 题命中，'+(n-stats[0])+' 题未中。'}
+   ${full34&&new Set(med34).size>1&&med34.filter(v=>v===med34[fastest34]).length===1?E(models[fastest34].name)+' 的每页耗时中位数最低，为 '+sec34(med34[fastest34])+'。':''}</p>
+   <div class="tag34">${pages34.length<10?'网页样本较少，结果仅供复核，不足以推断总体优劣。':'仅反映当前筛选样本，同页目标并非独立观测。'}</div></div>
+   <div class="rank34"><div class="tag34">${method34}得分</div>${each(m,i=>`<div><div class="line34"><b>${E(models[i].name)}</b><strong>${round(totals34[i]*100)}%</strong></div><div class="track34"><div style="width:${totals34[i]*100}%;background:${colors[i]}"></div></div></div>`)}</div></div>`
+   function insights34(){
+    const errors=panel('定位结果构成','按目标计数 · 含无效输出',each(m,i=>{
+     const bad=rows.filter(q=>q.invalid[i]).length
+     const counts=[stats[i],n-stats[i]-bad,bad],labels=['命中','框外','无效或缺答'],palette=['#20af99','#f59c63','#b6c4dc']
+     return '<div class="err34">'+key(i)+'<div class="track34">'+each(counts,(v,j)=>`<div title="${labels[j]} ${v}" style="background:${palette[j]};width:${v*100/n}%"></div>`)+'</div><div class="legend34">'+each(counts,(v,j)=>`<span class="eKey" style="--ink:${palette[j]}">${labels[j]} ${v}</span>`)+'</div></div>'
+    }),5)
+    const review=panel('优先复核','先看模型分歧，再看共同失误',misses.length?'<div class="eScroll">'+each([...misses.filter(q=>q.hits.some(Boolean)),...misses.filter(q=>!q.hits.some(Boolean))],q=>{
+     const i=rows.indexOf(q)
+     return `<button class="miss34" data-page="${i}"><span><small>${pageName34(q.page)} · ${E(q.scene)} · ${E(q.id)}</small><br><b>${E(q.target||q.id)}</b></span><span>${q.hits.some(Boolean)?each(m.filter(j=>q.hits[j]),key)+' 命中':'全部未中'} ↗</span></button>`
+    })+'</div>':'当前筛选下所有目标都已命中。',7)
+    const heat=panel('逐网页表现','每格显示命中数 / 目标数 · 点击筛选网页',legend34+'<div class="heat34">'+each(pages34,([v,a])=>`<button data-web34="${E(v)}"><b>${pageName34(v)} · ${E(a[0].scene)}</b><small>${E(a[0].site||a[0].id)}</small>${each(m,i=>`<div class="line34" style="background:color-mix(in srgb,${colors[i]} ${6+count(a,i)/a.length*30}%,white)"><span style="color:#24395b">${count(a,i)}/${a.length}</span><b>${rate(a,i)}</b></div>`)}</button>`)+'</div>',12)
+    const perf=full34?panel('按页推理耗时','原始请求 · 包含复用结果的原始耗时',each(m,i=>{
+     const a=latency34[i],limit=Math.max(...latency34.map(z=>z.at(-1))),p90=a[Math.ceil(.9*a.length)-1]
+     return `<div class="err34"><div class="line34">${key(i)}<b>中位数 ${sec34(med34[i])}</b></div><div style="position:relative;height:15px;background:#eff3fa;border-radius:5px;margin:8px 0"><div style="border-radius:5px;height:100%;background:${colors[i]};width:${med34[i]/limit*100}%"></div><div style="position:absolute;left:${p90/limit*100}%;top:-2px;height:19px;border-left:3px solid #29446d"></div></div><small>P90 ${sec34(p90)}　·　最大 ${sec34(a.at(-1))}</small></div>`
+    })+'<small>横条为中位数，竖线为 P90。筛选单个元素时仍使用整页耗时。</small>',6):''
+    const usage=full34?panel('调用与用量','按网页去重 · 仅统计当前可见页',table(['模型','网页','总 Token','平均每页'],each(m,i=>{
+     const a=pages34.map(([,g])=>g[0].tokens?.[i]),ok=a.every(v=>v>0)
+     return '<tr><td>'+key(i)+'</td><td>'+a.length+'</td><td>'+(ok?sum(a).toLocaleString():'—')+'</td><td>'+(ok?round(mean(a)):'—')+'</td></tr>'
+    }))+'<p>统计原始推理用量，复用记录不会再次扣费。各模型分词和图像计费不同，Token 数不能直接换算成费用。</p>',6):''
+    function contrast34(){
+     if(m.length<2||pages34.length<2)return ''
+     const [a,b]=pair
+     const items=pages34.map(([v,qs])=>({v,qs,gap:round((count(qs,b)-count(qs,a))*100/qs.length)}))
+     const max=items.reduce((x,y)=>Math.abs(x.gap)>=Math.abs(y.gap)?x:y)
+     const note=max.gap?'差异最大的是 '+pageName34(max.v)+'，'+E(models[max.gap>0?b:a].name)+' 多命中 '+Math.abs(count(max.qs,b)-count(max.qs,a))+' 个目标。':'当前两款模型在每张网页上的命中数都相同。'
+     return panel('逐页命中率差值','百分点 · 点击对应网页',`<div class="line34">${key(a)} ← 左侧领先 <span>右侧领先 → ${key(b)}</span></div>
+     <div class="eScroll" style="margin:12px 0">${each(items,({v,qs,gap})=>`<button data-web34="${E(v)}" style="width:100%;display:grid;grid-template-columns:46px 1fr 52px;align-items:center;border:0;text-align:left;gap:5px;margin-bottom:3px"><b>${pageName34(v)}</b><span style="position:relative;height:22px;background:repeating-linear-gradient(90deg,#eff3f9 0 1px,transparent 1px 25%)"><span style="position:absolute;inset:0 50% 0 auto;width:1px;background:#bac8dc"></span><span style="position:absolute;background:${gap>0?colors[b]:gap<0?colors[a]:'#9aaec7'};width:${gap?Math.abs(gap)/2+'%':'5px'};left:${gap?50+Math.min(gap,0)/2+'%':'calc(50% - 2px)'};top:4px;height:14px;border-radius:3px"></span></span><span style="text-align:right">${gap>0?'+':''}${gap}</span></button>` )}</div><small>${note}</small>`,7)
+    }
+    const agreement34=pages34.length>1&&m.length>1?panel('逐页领先次数','按每页命中数配对',(()=>{
+     const [a,b]=pair
+     const wins=[a,b].map((i,j)=>pages34.filter(([,qs])=>count(qs,i)>count(qs,pair[1-j])).length)
+     const outcomes=[wins[0],pages34.length-sum(wins),wins[1]],labels=[key(a)+' 领先','持平',key(b)+' 领先'],palette=[colors[a],'#a7b8d4',colors[b]]
+     return '<div class="track34" style="height:22px;margin:22px 0">'+each(outcomes,(v,j)=>`<div style="width:${v/pages34.length*100}%;background:${palette[j]}"></div>`)+'</div>'+each(outcomes,(v,j)=>`<div class="line34" style="margin:12px 0"><span>${labels[j]}</span><b>${v} 页</b></div>`)+'<small>同页多个目标可能相关。逐页领先次数与逐题命中数分别展示，帮助判断差距是否集中在少数页面。</small>'
+    })(),5):''
+
+    return errors+review+contrast34()+agreement34+heat+perf+usage
+   }
+
+   root.innerHTML=`<style>${css}${style34}</style><div class="exp9">${header()}
+    <div class="ePair" style="margin:12px 0">${state.id?'<button id="back11">← 返回对比</button>':diff?'<button id="diff11">'+(diff.hits.some(Boolean)?'查看分歧题':'查看错例')+' →</button>':''}${state.page?'<button id="all34">全部网页</button>':''}<small>${E(d.task)}　·　${E(uniq(rows.map(q=>q.site).filter(Boolean)).slice(0,3).join(' / '))}　·　${sampled?'抽样编号 '+E(d.pageSeed):'当前实验'}</small></div>
     ${state.id?evidence(rows[0]):''}
     <div class="eGrid">
-     ${panel('场景命中率','同一组网页 · 按场景拆分',plot(scenes),m.length>1?8:12)}${overlap()}
-     ${kindsUnknown()?'':panel('视觉元素识别','按标注类型',plot(kinds),areas[0][0]==='未标注'?12:6)}
-     ${areas[0][0]==='未标注'?'':panel('目标大小与命中率',kindsUnknown()?'按框面积占比分档 · 0.1% / 0.5%':'按原数据集分档',plot(areas,true),kindsUnknown()?12:6)}
-     ${panel(multi?'逐元素命中图':'逐页命中图','点击查看目标 · 颜色对应命中分布','<div class="eTiles" style="'+(multi?'grid-template-columns:repeat(auto-fit,minmax(90px,1fr))':'')+'">'+tiles+'</div>',speed?7:12)}${speed}
+     ${multi&&!state.id?insights34():''}
+     ${panel('场景命中率','同一组网页 · 按场景拆分',legend34+plot(scenes),m.length>1?8:12)}${overlap()}
+     ${kindsUnknown()?'':panel('视觉元素识别','按标注类型',legend34+plot(kinds),areas[0][0]==='未标注'?12:6)}
+     ${areas[0][0]==='未标注'?'':panel('目标大小与命中率',areas.some(([name])=>name==='小目标'||name==='普通目标')?'小目标面积低于整图 0.2%':'按原数据集分档',legend34+plot(areas),kindsUnknown()?12:6)}
+     ${panel(multi?'逐元素命中图':'逐页命中图','点击查看目标 · 颜色对应命中分布','<div class="eTiles" style="'+(multi?'grid-template-columns:repeat(auto-fit,minmax(90px,1fr))':'')+'">'+tiles+'</div>',speed&&!full34?7:12)}${full34?'':speed}
+     ${byPage}
      ${kindsUnknown()?'':panel('场景 × 视觉元素','颜色越深命中率越高 · — 无样本',cross,12)}
      ${across}
      ${panel('逐题实验明细','缺答计错 · 小样本仅描述当前表现',breakdown,12)}
     </div>
+    <div class="info34"><b>读数说明</b><p>${E(d.subsetNote||'')} 运行失败和未处理题不计入分母，缺答计错。筛选器只改变当前统计范围。</p>${cloud34?'同页目标联合提问。预测框取中心，落点在答案框内记为命中，左上边界计入，右下边界不计入。缓存次数按整轮网页请求计。':''}</div>
     <div class="eFoot">${host?.review&&!d.archive?'<button id="review9">逐题复核 →</button>':''}
-     ${each(models,r=>E(r.name+' · '+r.rev+' · '+r.id+' · '+r.date+' · 缓存 '+r.cache+'/'+d.rows.length+(r.regions?' · 其中 '+r.regions+' 题复用同图 OCR 区域后重新匹配':''))+'<br>')}
-     协议 ${E(d.finger)}　·　耗时按最近秩计算　·　导出范围 ${d.archive?'两组历史归档':host?.batch?'本批次':'当前实验'}的指标与题号
+     ${each(models,r=>E(r.name+' · '+r.rev+' · '+r.id+' · '+r.date+' · 缓存 '+r.cache+(cloud34?' 页':'/'+d.rows.length)+(r.regions?' · 其中 '+r.regions+' 题复用同图 OCR 区域后重新匹配':''))+'<br>')}
+     ${!host&&d.pictures?'内嵌 '+Object.keys(d.pictures).length+' 张网页截图，其他网页保留答案框与坐标。<br>':''}协议 ${E(d.finger)}　·　耗时按最近秩计算　·　导出范围 ${d.archive?'两组历史归档':host?.batch?'本批次':'当前实验'}的指标与题号
     </div></div>`
    root.querySelectorAll('select').forEach(s=>s.onchange=async()=>{
     const k=s.dataset.key,prev=state[k]
@@ -778,6 +867,11 @@ body.reading{background:#f9f8f2} .brand{display:none}</style><div class="brand">
     }else state[k]=s.value
     draw()
    })
+   root.querySelectorAll('[data-web34]').forEach(b=>b.onclick=()=>{
+    state.page=b.dataset.web34;state.id='';draw();root.querySelector('.hero34').scrollIntoView({block:'start'})
+   })
+   const all=root.querySelector('#all34')
+   if(all)all.onclick=()=>{state.page='';state.id='';draw()}
    for(const name of ['diff11','back11']){
     const b=root.querySelector('#'+name)
     if(b)b.onclick=()=>{state.id=name==='back11'?'':diff.id;draw();root.querySelector('.eStats').scrollIntoView({block:'start'})}
@@ -790,9 +884,26 @@ body.reading{background:#f9f8f2} .brand{display:none}</style><div class="brand">
    const review=root.querySelector('#review9')
    if(review)review.onclick=()=>host.review(models.map(r=>r.id))
    if(!host){root.querySelector('#pdf9').onclick=()=>window.print();return}
-   root.querySelector('#save6').onclick=()=>{
+   root.querySelector('#save6').onclick=async ev=>{
     const exported=d.archive?sets.filter(t=>t.archive):host.batch?sets:[d]
-    const data=JSON.stringify([exported,{...state,index:exported.indexOf(d)}],(k,v)=>k==='evidence'?undefined:v).replaceAll('<','\\u003c')
+    const button=ev.currentTarget
+    if(host.publicImages&&multi){
+     button.disabled=true;button.textContent='正在整理截图…'
+     const pictures={}
+     for(const q of [...new Map(d.rows.map(q=>[q.page,q])).values()].slice(0,20)){
+      try{
+       const uri=host.image(q.id)
+       if(!/^web\/[a-f0-9]{64}\.webp$/.test(uri))continue
+       const response=await fetch(uri,{signal:AbortSignal.timeout(5000)})
+       if(!response.ok)continue
+       const blob=await response.blob()
+       pictures[q.page]=await new Promise((ok,fail)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=fail;r.readAsDataURL(blob)})
+      }catch{}
+     }
+     exported[0]={...d,pictures}
+     button.disabled=false;button.textContent='下载交互报告 ↓'
+    }
+    const data=JSON.stringify([exported,{...state,index:host.publicImages?0:exported.indexOf(d)}],(k,v)=>k==='evidence'&&!host.publicImages?undefined:v).replaceAll('<','\\u003c')
     host.download('GUI-模型对比实验报告.html','<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GUI Intelligence Lab · 模型对比实验报告</title><body style="background:#f3f6fc;max-width:1280px;margin:auto"><main></main><script>('+experiment.toString()+')(document.querySelector("main"),...'+data+')<'+'/script></body></html>')
    }
   }
@@ -1223,14 +1334,14 @@ async function run31(job){
   }
   if(result?.state==='limit'){job.stop=true;throw Error('额度不足')}
   if(result?.state!=='done')throw Error('未完成')
-  const {points,ms,fractions,at}=result.data
+  const {points,ms,fractions,at,tokens}=result.data
   converted+=fractions.length;boxes+=result.data.boxes?.length||0
   stats[i].success++
   if(result.cached)stats[i].cached++
   stats[i].dates.push(at)
   return ids.map(id=>{
    const point=points[id]
-   return {point:point?[Math.min(p.w-1,Math.floor(point[0]*p.w/1000)),Math.min(p.h-1,Math.floor(point[1]*p.h/1000))]:null,ms:Math.round(ms/ids.length)}
+   return {point:point?[Math.min(p.w-1,Math.floor(point[0]*p.w/1000)),Math.min(p.h-1,Math.floor(point[1]*p.h/1000))]:null,ms:Math.round(ms/ids.length),pageMs:ms,tokens}
   })
  }
  for(const p of job.ids){
@@ -1293,7 +1404,7 @@ function score27(p,q,row,methods){
  const [l,t,r,b]=q.box
  return {id:q.id,page:p.sha,scene:label(p.scene),site:p.source,kind:({text:'文字控件',icon:'图标'})[p.kind]||p.kind,area:q.fine?'小目标':'普通目标',target:q.question,
   hits:points.map(v=>!!v&&l<=v[0]&&v[0]<r&&t<=v[1]&&v[1]<b),
-  invalid:points.map(v=>!v),times:methods.map(k=>row[k].ms),
+  invalid:points.map(v=>!v),times:methods.map(k=>row[k].ms),pageMs:methods.map(k=>row[k].pageMs),tokens:methods.map(k=>row[k].tokens),
   evidence:{box:q.box,q:q.question,size:[p.w,p.h],points}}
 }
 function cards28(root,list){
@@ -1327,7 +1438,7 @@ function gallery28(){
 
 function onlineHome(){
  head(0)
- $('leaf').innerHTML='<div class="desk11"><div><small>GUI Intelligence Lab　 /　 公开网页实测</small><h1>网页理解评测</h1>'+hint('用 WebClick 和 ScreenSpot-v2 的真实网页截图与公开答案框，现场测试控件定位。无需密钥。')+line(action('next27','选择场景 →')+btn('demo11','查看公开题库实测'))+'</div><div class="recent11"><button id="case26"><small>在线实测 · 7 个场景</small><b>选择网页与任务 ↗</b></button><button id="sites26"><small>公开题库 · 7 个场景</small><b>585 张网页 · 1,763 道题 ↗</b></button></div></div>'+
+ $('leaf').innerHTML='<div class="desk11"><div><small>GUI Intelligence Lab　 /　 公开网页实测</small><h1>网页理解评测</h1>'+hint('用 WebClick 和 ScreenSpot-v2 的真实网页截图与公开答案框，现场测试控件定位。无需密钥。')+line(action('next27','选择场景 →')+btn('demo11','看双模型对比报告'))+'</div><div class="recent11"><button id="case26"><small>在线实测 · 7 个场景</small><b>选择网页与任务 ↗</b></button><button id="sites26"><small>公开题库 · 7 个场景</small><b>585 张网页 · 1,763 道题 ↗</b></button></div></div>'+
  pane('<h2>选择参评模型</h2>'+line((lab27.cloud?action:btn)('cloud31','云端模型 · 5 款')+(lab27.cloud?btn:action)('browser31','浏览器本地推理'))+hint(lab27.cloud?'直接勾选模型，用相同的公开网页对比定位结果。访客无需密钥，首次请求由项目承担，重复选择复用实测。':'Florence-2 直接读取网页和指令。Base 与 Base FT 是同规模的不同权重，Large FT 更耗内存。Tesseract 两项共用英文 OCR，仅作基线。')+
  '<details id="picker12" open><summary id="chooseModels12">选择模型与定位方法</summary><div id="choices12">'+Object.entries(methods27).filter(([k])=>Boolean(cloud31[k])===lab27.cloud).map(([k,name])=>'<label><input type="checkbox" value="'+k+'" '+(lab27.methods.includes(k)?'checked':'')+'><b>'+name+'</b><small>'+(lab27.cloud?k:({'base-ft':'视觉语言模型 · 微调版 · 约 278 MB',base:'视觉语言模型 · 基础版 · 约 278 MB','large-ft':'视觉语言模型 · 大型微调版 · 约 833 MB',pair:'优先匹配指令中的连续词组和日期',first:'按阅读顺序取首个匹配的关键词'})[k])+'</small></label>').join('')+'</div></details>'+hint(lab27.cloud?'标准模式每场景 15 张。每张自动匹配 1 到 5 个已标注目标，同页合并推理。':'免费 · 无需密钥。首次启动从 Hugging Face 下载权重，浏览器可缓存。推荐电脑 Chrome，先选试用 1 张。截图和指令在设备内处理。')+line(action('goData','下一步 · 选择场景 →')+btn('archive27','查看四模型历史实验')))
  function change31(use){
@@ -1342,7 +1453,7 @@ function onlineHome(){
  }
  sync();on('choices12',sync,'onchange')
  for(const id of ['goData','next27'])on(id,()=>route('configure'))
- on('archive27',()=>route('compare/examples'));on('demo11',()=>route('compare/examples'));on('case26',()=>route('configure'));on('sites26',()=>route('datasets'))
+ on('archive27',()=>route('compare/examples'));on('demo11',()=>location.assign('comparison.html'));on('case26',()=>route('configure'));on('sites26',()=>route('datasets'))
 }
 function configure27(){
  const cloud=lab27.cloud
@@ -1517,7 +1628,7 @@ function board27(){
   el.innerHTML='<div class="head24"><h1>工作台</h1>'+line(link('','新建评测')+link('compare/examples','历史报告'))+'</div>'+
   pane('<h2>评测队列</h2>'+(j?'<p>'+(j.stop?'正在停止':esc(j.current+' · '+j.status))+' · '+j.done+' / '+j.total+' 页次</p><progress style="width:100%" max="'+j.total+'" value="'+j.done+'"></progress>'+hint(j.methods.map(k=>methods27[k]).join(' · '))+btn('stop27','停止评测'):hint(esc(lab27.error)||'当前没有运行中的任务。'))+hint('浏览器测试记录保留在本标签页，刷新后清空。可下载报告留存。'))+'<div id="online27"></div>'
   on('stop27',()=>{j.stop=true;j.cancel?.();repaint()})
-  if(!j&&lab27.history.length&&!(lab27.error&&lab27.selected<0))experiment($('online27'),lab27.history,{index:lab27.selected||0,a:0,b:1},{download,image:id=>images28.get(id)})
+  if(!j&&lab27.history.length&&!(lab27.error&&lab27.selected<0))experiment($('online27'),lab27.history,{index:lab27.selected||0,a:0,b:1},{download,publicImages:true,image:id=>images28.get(id)})
   else if(!j)$('online27').innerHTML=line(action('start27','开始在线测试 →')+btn('sample27','查看 40 题公开复验'))
   on('start27',()=>route(''));on('sample27',()=>route('compare/examples'))
  }
