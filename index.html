@@ -1090,15 +1090,30 @@ body.reading{background:#f9f8f2} .brand{display:none}</style><div class="brand">
     if(host.publicImages&&multi){
      button.disabled=true;button.textContent='正在整理截图…'
      const pictures={}
-     for(const q of [...new Map(d.rows.map(q=>[q.page,q])).values()].slice(0,20)){
-      try{
-       const uri=host.image(q.id)
+     const uniquePages=[...new Map(d.rows.map(q=>[q.page,q])).values()]
+     const selected=uniquePages.slice(0,20)
+     let cursor=0
+     async function collect(){
+      while(cursor<selected.length){
+       const q=selected[cursor++],uri=host.image(q.id)
        if(!/^web\/[a-f0-9]{64}\.webp$/.test(uri))continue
-       const response=await host.publicImages(uri)
-       if(!response.ok)continue
-       const blob=await response.blob()
-       pictures[q.page]=await new Promise((ok,fail)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=fail;r.readAsDataURL(blob)})
-      }catch{}
+       for(let attempt=0;attempt<3;attempt++){
+        try{
+         const response=await host.publicImages(uri,attempt)
+         if(!response.ok)continue
+         const blob=await response.blob()
+         const bitmap=await createImageBitmap(blob)
+         bitmap.close()
+         pictures[q.page]=await new Promise((ok,fail)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=fail;r.readAsDataURL(blob)})
+         break
+        }catch{ /* Retry only public image reads. */ }
+       }
+      }
+     }
+     await Promise.all(Array.from({length:4},collect))
+     const n=Object.keys(pictures).length
+     if(n<uniquePages.length&&!confirm('共 '+uniquePages.length+' 张网页，离线报告将附带 '+n+' 张截图（最多 20 张）。成绩完整。继续下载？取消后可重试。')){
+      button.disabled=false;button.textContent='重新下载报告 ↓';return
      }
      exported[0]={...d,pictures}
      button.disabled=false;button.textContent='下载交互报告 ↓'
@@ -1929,7 +1944,7 @@ function board27(){
   el.innerHTML='<div class="head24"><h1>工作台</h1>'+line(link('','新建评测')+link('compare/examples','历史报告'))+'</div>'+
   pane('<h2>评测队列</h2>'+(j?'<p>'+(j.stop?'正在停止':esc(j.current+' · '+j.status))+' · '+j.done+' / '+j.total+' 页次</p><progress style="width:100%" max="'+j.total+'" value="'+j.done+'"></progress>'+hint(j.methods.map(k=>methods27[k]).join(' · '))+(j.preview?hint(esc(j.preview)):'')+btn('stop27','停止评测'):hint(esc(lab27.error)||'当前没有运行中的任务。'))+hint('浏览器测试记录保留在本标签页，刷新后清空。可下载报告留存。'))+'<div id="online27"></div>'
   on('stop27',()=>{j.stop=true;j.cancel?.();repaint()})
-  if(!j&&lab27.history.length&&!(lab27.error&&lab27.selected<0))experiment($('online27'),lab27.history,{index:lab27.selected||0,a:0,b:1},{download,publicImages:uri=>fetch(uri,{signal:AbortSignal.timeout(5000)}),image:id=>images28.get(id)})
+  if(!j&&lab27.history.length&&!(lab27.error&&lab27.selected<0))experiment($('online27'),lab27.history,{index:lab27.selected||0,a:0,b:1},{download,publicImages:(uri,attempt)=>fetch(uri,{cache:attempt?'reload':'default',signal:AbortSignal.timeout(attempt?15000:8000)}),image:id=>images28.get(id)})
   else if(!j)$('online27').innerHTML=line(action('start27','开始在线测试 →')+btn('sample27','查看 40 题公开复验'))
   on('start27',()=>route(''));on('sample27',()=>route('compare/examples'))
  }
