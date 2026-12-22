@@ -1518,7 +1518,7 @@ async function image32(p){
 async function run31(job){
  const started=performance.now(),ledger=[]
  const review={version:'cloud-v3 / 36',ledger,taskMs:null}
- const safeCodes=new Set(['timeout','network','refusal','duplicate_id','parse_failure','invalid_coordinate','out_of_image','missing_target','upstream','empty_response','incomplete','limit','pending','image','service'])
+ const safeCodes=new Set(['unprocessed','timeout','network','refusal','duplicate_id','parse_failure','invalid_coordinate','out_of_image','missing_target','upstream','empty_response','incomplete','limit','pending','image','service'])
  const safeCode=v=>safeCodes.has(v)?v:'unknown_failure'
  for(const p of job.ids)ledger.push({page:p.sha,scene:label(p.scene),ordinal:1,shared:false,requests:job.methods.map(()=>({
   state:'unprocessed',cached:null,targets:Object.fromEntries(p.targets.map(q=>[q.id,'unprocessed'])),events:[]
@@ -1532,22 +1532,26 @@ async function run31(job){
   for(let attempt=0;attempt<24&&!job.stop;attempt++){
    const body={model:k,ids}
    if(!attempt&&!job.states[slot32(k,p)])body.webp=await getImage()
-   // Stagger fresh requests across workers; cached reads share the same bounded pool.
-   if(body.webp){
+   // Pace every gateway call, including cached reads and pending polls.
+   // A retry uses the same page key; the server's atomic claim prevents double billing.
+   for(let transport=0;transport<3;transport++){
     const due=Math.max(nextStart,performance.now())
-    nextStart=due+150
+    nextStart=due+440
     await new Promise(ok=>setTimeout(ok,Math.max(0,due-performance.now())))
-   }
-   if(job.stop)break
-   const since=performance.now()
-   try{result=await call31(body)}
-   catch(e){
-    const code=e.name==='TimeoutError'?'timeout':e.name==='TypeError'?'network':'service'
-    rec.events.push({attempt:attempt+1,code,waitMs:Math.round(performance.now()-since)})
-    throw Error(code)
+    if(job.stop)throw Error('unprocessed')
+    const since=performance.now()
+    try{
+     result=await call31(body)
+     rec.events.push({attempt:rec.events.length+1,code:result.state==='done'?'done':safeCode(result.data?.code||result.state),waitMs:Math.round(performance.now()-since)})
+     break
+    }catch(e){
+     const code=e.name==='TimeoutError'?'timeout':e.name==='TypeError'?'network':'service'
+     rec.events.push({attempt:rec.events.length+1,code,waitMs:Math.round(performance.now()-since)})
+     if(code!=='network'||transport===2)throw Error(code)
+     nextStart=Math.max(nextStart,performance.now()+1000*(transport+1))
+    }
    }
    rec.cached=result.cached??null
-   rec.events.push({attempt:attempt+1,code:result.state==='done'?'done':safeCode(result.data?.code||result.state),waitMs:Math.round(performance.now()-since)})
    rec.at=result.data?.at||null
    if(result.state!=='pending')break
    await new Promise(ok=>setTimeout(ok,3500))
