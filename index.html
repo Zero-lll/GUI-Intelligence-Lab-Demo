@@ -1525,16 +1525,20 @@ async function run31(job){
  }))})
  const rows=[],issues=[],stats=job.methods.map(()=>({cached:0,success:0,dates:[]}))
  job.total=job.methods.length*job.ids.length
- let converted=0,boxes=0,pages=0,last=0
+ let converted=0,boxes=0,pages=0,nextStart=0
  async function process(p,k,i,getImage,rec){
   let result
   const ids=p.targets.map(q=>q.id)
   for(let attempt=0;attempt<24&&!job.stop;attempt++){
    const body={model:k,ids}
    if(!attempt&&!job.states[slot32(k,p)])body.webp=await getImage()
-   await new Promise(ok=>setTimeout(ok,Math.max(0,last+420-Date.now())))
+   // Stagger fresh requests across workers; cached reads share the same bounded pool.
+   if(body.webp){
+    const due=Math.max(nextStart,performance.now())
+    nextStart=due+150
+    await new Promise(ok=>setTimeout(ok,Math.max(0,due-performance.now())))
+   }
    if(job.stop)break
-   last=Date.now()
    const since=performance.now()
    try{result=await call31(body)}
    catch(e){
@@ -1572,31 +1576,42 @@ async function run31(job){
    return {point:point?[Math.min(p.w-1,Math.floor(point[0]*p.w/1000)),Math.min(p.h-1,Math.floor(point[1]*p.h/1000))]:null,ms:Math.round(ms/ids.length),pageMs:ms,tokens}
   })
  }
- for(const [pageIndex,p] of job.ids.entries()){
-  const entry=ledger[pageIndex]
-  let image
-  const page={}
-  for(const [i,k] of job.methods.entries()){
-   if(job.stop)break
-   job.current=cloud31[k];job.status=label(p.scene)+' · 本页 '+p.targets.length+' 个目标 · 已完成 '+rows.length+' 题';lab27.refresh?.()
-   const rec=entry.requests[i],start=performance.now()
-   try{page[k]=await process(p,k,i,()=>image??=image32(p),rec);rec.state='done'}
-   catch(e){
+ // Index by input order. Out-of-order completion must never pair different pages.
+ const queue=job.ids.map(()=>({page:{},image:null}))
+ let cursor=0
+ async function worker(){
+  while(!job.stop&&cursor<job.total){
+   const n=cursor++,pageIndex=Math.floor(n/job.methods.length),i=n%job.methods.length
+   const p=job.ids[pageIndex],k=job.methods[i],slot=queue[pageIndex]
+   const rec=ledger[pageIndex].requests[i],start=performance.now()
+   job.current='并行评测';job.status=label(p.scene)+' · 同时最多 4 个请求';lab27.refresh?.()
+   try{
+    slot.page[k]=await process(p,k,i,()=>slot.image??=image32(p),rec)
+    rec.state='done'
+   }catch(e){
     rec.state=safeCode(e.message)
     for(const id of Object.keys(rec.targets))rec.targets[id]=rec.state
-    issues.push(label(p.scene)+' / '+cloud31[k]+' '+(e.message==='额度不足'?'额度不足':'未完成'));if(job.stop)break;continue}
-   finally{rec.waitMs=Math.round(performance.now()-start);job.done++}
+    issues.push(label(p.scene)+' / '+cloud31[k]+' '+(e.message==='额度不足'?'额度不足':rec.state==='parse_failure'?'响应解析失败':'未完成'))
+   }finally{
+    rec.waitMs=Math.round(performance.now()-start)
+    job.done++
+    if(i===job.methods.length-1)slot.image=null
+    lab27.refresh?.()
+   }
   }
+ }
+ await Promise.all(Array.from({length:Math.min(4,job.total)},worker))
+ for(const [pageIndex,p] of job.ids.entries()){
+  const {page}=queue[pageIndex]
   if(job.methods.every(k=>page[k])){
-   entry.shared=true
+   ledger[pageIndex].shared=true
    pages++
    p.targets.forEach((q,n)=>rows.push(score27(p,q,Object.fromEntries(job.methods.map(k=>[k,page[k][n]])),job.methods)))
   }
-  if(job.stop)break
  }
  const count=stats.reduce((n,s)=>n+s.success,0),cached=stats.reduce((n,s)=>n+s.cached,0)
  review.taskMs=Math.round(performance.now()-started)
- const note='新推理成功 '+(count-cached)+' 次 · 复用实测 '+cached+' 次 · 共同完成 '+pages+'/'+job.ids.length+' 张网页、'+rows.length+' 个元素 · 预测框取中心 '+boxes+' 次 · 小数坐标换算 '+converted+' 次。耗时按同页目标均摊，未完成网页不计分。'
+ const note='本轮等待 '+(review.taskMs/1000).toFixed(1)+' 秒 · 新推理成功 '+(count-cached)+' 次 · 复用实测 '+cached+' 次 · 共同完成 '+pages+'/'+job.ids.length+' 张网页、'+rows.length+' 个元素 · 预测框取中心 '+boxes+' 次 · 小数坐标换算 '+converted+' 次。耗时按同页目标均摊，未完成网页不计分。'
  lab27.error=(job.stop?'已停止。':'')+note+issues.slice(0,3).join('，')
  lab27.selected=0
  if(ledger.length){
