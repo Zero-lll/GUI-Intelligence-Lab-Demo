@@ -1526,17 +1526,50 @@ async function run31(job){
  const rows=[],issues=[],stats=job.methods.map(()=>({cached:0,success:0,dates:[]}))
  job.total=job.methods.length*job.ids.length
  let converted=0,boxes=0,pages=0,nextStart=0
+ const hits=new Map(),keys=[]
+ for(const p of job.ids)for(const k of job.methods){
+  const key=slot32(k,p)
+  if(job.states[key]==='done')keys.push(key)
+ }
+ review.cacheBatches=[]
+ if(job.batchSize===64&&keys.length>1){
+  job.current='读取实测缓存';job.status='核对 '+keys.length+' 条记录';lab27.refresh?.()
+  for(let n=0;n<keys.length&&!job.stop;n+=64){
+   const batch=keys.slice(n,n+64)
+   await new Promise(ok=>setTimeout(ok,Math.max(0,nextStart-performance.now())))
+   if(job.stop)break
+   const start=performance.now()
+   nextStart=start+250
+   const log={requested:batch.length,returned:0}
+   review.cacheBatches.push(log)
+   try{
+    const response=await call31({batch})
+    for(const key of batch){
+     const data=response.batch?.[key]
+     if(!data?.points||!key.slice(5).split('+').every(id=>Object.hasOwn(data.points,id)))continue
+     hits.set(key,{state:'done',cached:true,data,waitMs:Math.round(performance.now()-start)})
+     log.returned++
+    }
+   }catch{log.failed=true}
+   log.waitMs=Math.round(performance.now()-start)
+   if(log.returned===0)break
+  }
+ }
  async function process(p,k,i,getImage,rec){
-  let result
+  let result=hits.get(slot32(k,p))
+  if(result){
+   rec.cached=true;rec.at=result.data.at||null
+   rec.events.push({attempt:1,code:'done',batch:true,waitMs:result.waitMs})
+  }
   const ids=p.targets.map(q=>q.id)
-  for(let attempt=0;attempt<24&&!job.stop;attempt++){
+  for(let attempt=0;attempt<24&&!job.stop&&(!result||result.state==='pending');attempt++){
    const body={model:k,ids}
    if(!attempt&&!job.states[slot32(k,p)])body.webp=await getImage()
    // Pace every gateway call, including cached reads and pending polls.
    // A retry uses the same page key; the server's atomic claim prevents double billing.
    for(let transport=0;transport<3;transport++){
     const due=Math.max(nextStart,performance.now())
-    nextStart=due+440
+    nextStart=due+(job.batchSize===64?250:440)
     await new Promise(ok=>setTimeout(ok,Math.max(0,due-performance.now())))
     if(job.stop)throw Error('unprocessed')
     const since=performance.now()
@@ -1582,25 +1615,38 @@ async function run31(job){
  }
  // Index by input order. Out-of-order completion must never pair different pages.
  const queue=job.ids.map(()=>({page:{},image:null}))
- let cursor=0
+ const order=Array.from({length:job.total},(_,n)=>n)
+ const fromBatch=n=>hits.has(slot32(job.methods[n%job.methods.length],job.ids[Math.floor(n/job.methods.length)]))
+ if(hits.size)order.sort((a,b)=>Number(fromBatch(b))-Number(fromBatch(a)))
+ let cursor=0,completedTargets=0
+ const partialHits=job.methods.map(()=>0)
  async function worker(){
   while(!job.stop&&cursor<job.total){
-   const n=cursor++,pageIndex=Math.floor(n/job.methods.length),i=n%job.methods.length
+   const n=order[cursor++],pageIndex=Math.floor(n/job.methods.length),i=n%job.methods.length
    const p=job.ids[pageIndex],k=job.methods[i],slot=queue[pageIndex]
    const rec=ledger[pageIndex].requests[i],start=performance.now()
-   job.current='并行评测';job.status=label(p.scene)+' · 同时最多 4 个请求';lab27.refresh?.()
+   job.current='并行评测';job.status=label(p.scene)+' · 批量复用 '+hits.size+' 次 · 同时最多 4 个请求'
+   if(!fromBatch(n))lab27.refresh?.()
    try{
     slot.page[k]=await process(p,k,i,()=>slot.image??=image32(p),rec)
     rec.state='done'
+    if(job.methods.every(m=>slot.page[m])){
+     completedTargets+=p.targets.length
+     entryScore()
+     function entryScore(){
+      ledger[pageIndex].requests.forEach((r,j)=>partialHits[j]+=Object.values(r.targets).filter(x=>x==='hit').length)
+      job.preview='共同完成目标的暂时命中数 · '+job.methods.map((m,j)=>cloud31[m]+' '+partialHits[j]+'/'+completedTargets).join(' · ')
+     }
+    }
    }catch(e){
     rec.state=safeCode(e.message)
     for(const id of Object.keys(rec.targets))rec.targets[id]=rec.state
     issues.push(label(p.scene)+' / '+cloud31[k]+' '+(e.message==='额度不足'?'额度不足':rec.state==='parse_failure'?'响应解析失败':'未完成'))
    }finally{
-    rec.waitMs=Math.round(performance.now()-start)
+    rec.waitMs=hits.get(slot32(k,p))?.waitMs??Math.round(performance.now()-start)
     job.done++
-    if(i===job.methods.length-1)slot.image=null
-    lab27.refresh?.()
+    if(ledger[pageIndex].requests.every(r=>r.state!=='unprocessed'))slot.image=null
+    if(!fromBatch(n)||job.done===hits.size)lab27.refresh?.()
    }
   }
  }
@@ -1778,6 +1824,7 @@ function configure27(){
   if(cloud){
    if(!quote||$('launch6').disabled)return
    job.states=status.states
+   job.batchSize=status.batchSize
    delete lab27.status32
   }
   lab27.selected=0;lab27.job=job;lab27.error='';route('compare');if(cloud)run31(job);else run27(job)
@@ -1880,7 +1927,7 @@ function board27(){
   if(!el.isConnected)return
   const j=lab27.job
   el.innerHTML='<div class="head24"><h1>工作台</h1>'+line(link('','新建评测')+link('compare/examples','历史报告'))+'</div>'+
-  pane('<h2>评测队列</h2>'+(j?'<p>'+(j.stop?'正在停止':esc(j.current+' · '+j.status))+' · '+j.done+' / '+j.total+' 页次</p><progress style="width:100%" max="'+j.total+'" value="'+j.done+'"></progress>'+hint(j.methods.map(k=>methods27[k]).join(' · '))+btn('stop27','停止评测'):hint(esc(lab27.error)||'当前没有运行中的任务。'))+hint('浏览器测试记录保留在本标签页，刷新后清空。可下载报告留存。'))+'<div id="online27"></div>'
+  pane('<h2>评测队列</h2>'+(j?'<p>'+(j.stop?'正在停止':esc(j.current+' · '+j.status))+' · '+j.done+' / '+j.total+' 页次</p><progress style="width:100%" max="'+j.total+'" value="'+j.done+'"></progress>'+hint(j.methods.map(k=>methods27[k]).join(' · '))+(j.preview?hint(esc(j.preview)):'')+btn('stop27','停止评测'):hint(esc(lab27.error)||'当前没有运行中的任务。'))+hint('浏览器测试记录保留在本标签页，刷新后清空。可下载报告留存。'))+'<div id="online27"></div>'
   on('stop27',()=>{j.stop=true;j.cancel?.();repaint()})
   if(!j&&lab27.history.length&&!(lab27.error&&lab27.selected<0))experiment($('online27'),lab27.history,{index:lab27.selected||0,a:0,b:1},{download,publicImages:uri=>fetch(uri,{signal:AbortSignal.timeout(5000)}),image:id=>images28.get(id)})
   else if(!j)$('online27').innerHTML=line(action('start27','开始在线测试 →')+btn('sample27','查看 40 题公开复验'))
