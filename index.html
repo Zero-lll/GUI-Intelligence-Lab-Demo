@@ -1583,9 +1583,7 @@ async function run31(job){
    // Pace every gateway call, including cached reads and pending polls.
    // A retry uses the same page key; the server's atomic claim prevents double billing.
    for(let transport=0;transport<3;transport++){
-    const due=Math.max(nextStart,performance.now())
-    nextStart=due+(job.batchSize===64?250:440)
-    await new Promise(ok=>setTimeout(ok,Math.max(0,due-performance.now())))
+    await admit()
     if(job.stop)throw Error('unprocessed')
     const since=performance.now()
     try{
@@ -1633,6 +1631,19 @@ async function run31(job){
  const order=Array.from({length:job.total},(_,n)=>n)
  const fromBatch=n=>hits.has(slot32(job.methods[n%job.methods.length],job.ids[Math.floor(n/job.methods.length)]))
  if(hits.size)order.sort((a,b)=>Number(fromBatch(b))-Number(fromBatch(a)))
+ // Increase outstanding inference only for the standard pair. Gate actual
+ // dispatch times so slow tabs cannot release multiple expired timers at once.
+ const width=job.batchSize===64&&job.methods.length===2&&
+  ['deepseek-v4.1-flash-1017','qwen3.5-flash'].every(k=>job.methods.includes(k))?10:4
+ let gate=Promise.resolve()
+ function admit(){
+  gate=gate.then(async()=>{
+   while(!job.stop&&nextStart>performance.now())
+    await new Promise(ok=>setTimeout(ok,Math.ceil(nextStart-performance.now())))
+   nextStart=performance.now()+(job.batchSize===64?250:440)
+  })
+  return gate
+ }
  let cursor=0,completedTargets=0
  const partialHits=job.methods.map(()=>0)
  async function worker(){
@@ -1640,7 +1651,7 @@ async function run31(job){
    const n=order[cursor++],pageIndex=Math.floor(n/job.methods.length),i=n%job.methods.length
    const p=job.ids[pageIndex],k=job.methods[i],slot=queue[pageIndex]
    const rec=ledger[pageIndex].requests[i],start=performance.now()
-   job.current='并行评测';job.status=label(p.scene)+' · 批量复用 '+hits.size+' 次 · 同时最多 4 个请求'
+   job.current='并行评测';job.status=label(p.scene)+' · 批量复用 '+hits.size+' 次 · 同时最多 '+width+' 个请求'
    if(!fromBatch(n))lab27.refresh?.()
    try{
     slot.page[k]=await process(p,k,i,()=>slot.image??=image32(p),rec)
@@ -1665,7 +1676,7 @@ async function run31(job){
    }
   }
  }
- await Promise.all(Array.from({length:Math.min(4,job.total)},worker))
+ await Promise.all(Array.from({length:Math.min(width,job.total)},worker))
  for(const [pageIndex,p] of job.ids.entries()){
   const {page}=queue[pageIndex]
   if(job.methods.every(k=>page[k])){
@@ -1784,6 +1795,7 @@ function configure27(){
  let selected=[],serial=0
  async function draw(){
   const version=++serial
+  if(cloud)(lab27.status32??=call31({check:true})).catch(()=>{})
   $('launch6').disabled=true
   lab27.scale=+val('scale')
   const pool=pool27.filter(p=>lab27.scenes.includes(p.scene))
